@@ -206,7 +206,7 @@ class IRacingClient(TitleClient):
         self.require("getMatch")
         result = await providers.iracing(self.runtime).get_result(match_id)
         sessions = as_list(result.get("session_results"))
-        race = next(
+        race: dict[str, Any] = next(
             (
                 session
                 for session in sessions
