@@ -239,7 +239,7 @@ def default_transport() -> Transport:
     questions, and the difference is only in how well they reuse connections.
     """
     try:
-        import httpx  # noqa: F401  # type: ignore[import-not-found]
+        import httpx  # noqa: F401
     except ImportError:
         return UrllibTransport()
     return HttpxTransport()
